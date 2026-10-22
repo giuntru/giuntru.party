@@ -789,7 +789,14 @@ button.track-control:focus-visible {
 /* ---------- Duration ---------- */
 
 .track-duration {
-  min-width: 4ch;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  min-width: 5ch;
   text-align: right;
   font-variant-numeric: tabular-nums;
 
@@ -1453,4 +1460,12 @@ button.track-control:focus-visible {
 }
 @media (max-width: 420px) {
   .lyrics-dialog-header { padding-top: 32px; }
+}
+
+/* The active counter toggles elapsed/remaining time without moving the seek bar. */
+button.track-duration:disabled { opacity: 1; cursor: default; }
+button.track-duration:not(:disabled) { cursor: pointer; touch-action: manipulation; }
+button.track-duration:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  button.track-duration:not(:disabled):hover { filter: brightness(1.25); }
 }
